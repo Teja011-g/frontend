@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+<div id="loginBox" class="center-box">
+    <h2>Manager Login</h2>
+    <input type="password" id="managerKey" placeholder="Enter Key">
+    <button onclick="login()">Login</button>
+    <p id="loginMsg"></p>
+</div>
+
+
+<div id="dashboard" style="display:none;">
+    <h1>Employee Dashboard</h1>
+
+    <div class="actions">
+        <button onclick="openModal('addModal')">Add</button>
+        
+        <button onclick="openModal('searchModal')">Search</button>
+        <button onclick="openModal('updateModal')">Update</button>
+        <button onclick="openModal('deleteModal')">Delete</button>
+    </div>
+
+    <div id="employeeList"></div>
+</div>
+
+
+<div id="addModal" class="modal">
+    <div class="modal-content">
+        <h3>Add Employee</h3>
+        <input id="emp_id" placeholder="ID">
+        <input id="name" placeholder="Name">
+        <input id="age" placeholder="Age">
+        <input id="department" placeholder="Department">
+        <input id="salary" placeholder="Salary">
+        <input id="doj" placeholder="Date of Joining">
+        <button onclick="addEmployee()">Add</button>
+        <button onclick="closeModal()">Close</button>
+    </div>
+</div>
+
+
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <input id="search_input" placeholder="Enter ID or Name">
+        <button onclick="searchEmployee()">Search</button>
+        <button onclick="closeModal()">Close</button>
+    </div>
+</div>
+
+
+<div id="updateModal" class="modal">
+    <div class="modal-content">
+        <input id="u_id" placeholder="ID">
+        <input id="u_name" placeholder="New Name">
+        <input id="u_age" placeholder="New Age">
+        <input id="u_department" placeholder="New Department">
+        <input id="u_salary" placeholder="New Salary">
+        <button onclick="updateEmployee()">Update</button>
+        <button onclick="closeModal()">Close</button>
+    </div>
+</div>
+
+
+<div id="deleteModal" class="modal">
+    <div class="modal-content">
+        <input id="delete_id" placeholder="Enter ID">
+        <button onclick="deleteEmployeeByInput()">Delete</button>
+        <button onclick="closeModal()">Close</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
